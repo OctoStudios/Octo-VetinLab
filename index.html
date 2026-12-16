@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Anatomia bovina — Octo VetinLab</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.js",
+          "three/addons/": "./vendor/three/addons/"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="./styles/anatomy.css">
+  </head>
+  <body>
+    <main class="anatomy-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Octo VetinLab</p>
+          <h1>Anatomia bovina</h1>
+        </div>
+        <div class="animal-context" aria-label="Contexto do animal">
+          <span>Raça</span>
+          <strong>Jersey</strong>
+        </div>
+      </header>
+
+      <section class="anatomy-workspace" aria-label="Visualização anatômica">
+        <div class="viewer-card">
+          <div class="viewer-toolbar" aria-label="Modo de visualização">
+            <div class="mode-switch" role="group" aria-label="Escolher representação">
+              <button id="mode-2d" class="mode-button" type="button" aria-pressed="false">
+                2D
+              </button>
+              <button id="mode-3d" class="mode-button active" type="button" aria-pressed="true">
+                  3D
+              </button>
+            </div>
+            <span class="mode-label" id="view-mode-label">Modelo tridimensional</span>
+            <button id="clear-selection" class="clear-button" type="button" disabled hidden>
+              Limpar seleção
+            </button>
+          </div>
+          <div id="three-d-controls" class="three-d-controls">
+            <span>Vet Atlas — sistema</span>
+            <div class="system-switch" role="group" aria-label="Sistema 3D">
+              <button class="system-button active" type="button" data-system="skeletal" aria-pressed="true">Esqueleto</button>
+              <button class="system-button" type="button" data-system="muscular" aria-pressed="false">Muscular</button>
+              <button class="system-button" type="button" data-system="visceral" aria-pressed="false">Órgãos</button>
+              <button class="system-button" type="button" data-system="integumentary" aria-pressed="false">Pele</button>
+            </div>
+            <label class="three-d-structure-control" for="three-d-structure-select">
+              <span>Estrutura</span>
+              <select id="three-d-structure-select">
+                <option value="">Selecione</option>
+              </select>
+            </label>
+          </div>
+          <p id="three-d-credit" class="three-d-credit">
+            <strong>Crédito:</strong>
+            Visualização 3D do Vet Atlas / Ketbome. Uso acadêmico e pedagógico gratuito.
+            Consulte as fontes e licenças individuais antes de uso científico ou comercial.
+          </p>
+          <div
+            id="anatomy-viewer"
+            class="anatomy-viewer"
+            aria-label="Representação lateral selecionável de uma vaca"
+          >
+            <p class="loading-label" role="status">Carregando anatomia...</p>
+          </div>
+        </div>
+
+        <aside class="information-panel" aria-labelledby="panel-title">
+          <p class="panel-kicker">Estrutura selecionada</p>
+          <h2 id="panel-title">Nenhuma região selecionada</h2>
+          <div id="panel-content" class="panel-content" aria-live="polite">
+            <p>Selecione uma região no desenho ou use Tab e Enter.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./scripts/anatomy.js" defer></script>
+    <script type="module" src="./scripts/anatomy-3d.js"></script>
+    <script>
+      window.setTimeout(function () {
+        const viewer = document.getElementById("anatomy-viewer");
+        const mode3d = document.getElementById("mode-3d");
+        if (
+          mode3d &&
+          mode3d.getAttribute("aria-pressed") === "true" &&
+          viewer &&
+          !viewer.querySelector("canvas") &&
+          !viewer.querySelector(".three-d-error")
+        ) {
+          viewer.innerHTML =
+            '<p class="three-d-error" role="alert">' +
+            "Não foi possível iniciar o visualizador 3D. Use o modo 2D enquanto o problema é verificado." +
+            "</p>";
+        }
+      }, 15000);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0",
+  "locale": "pt-BR",
+  "regions": [
+    {
+      "id": "region.head",
+      "names": {
+        "pt-BR": "Cabeça",
+        "la": "Caput"
+      },
+      "description": {
+        "pt-BR": "Parte anterior do corpo que abriga órgãos sensoriais e estruturas da alimentação."
+      },
+      "sourceIds": ["source.wava.nav.6"],
+      "status": "draft"
+    },
+    {
+      "id": "region.neck",
+      "names": {
+        "pt-BR": "Pescoço",
+        "la": "Collum"
+      },
+      "description": {
+        "pt-BR": "Segmento que conecta a cabeça ao tronco e contém estruturas de passagem anatômica."
+      },
+      "sourceIds": ["source.wava.nav.6"],
+      "status": "draft"
+    },
+    {
+      "id": "region.thorax",
+      "names": {
+        "pt-BR": "Tórax",
+        "la": "Thorax"
+      },
+      "description": {
+        "pt-BR": "Parte cranial do tronco que abriga estruturas importantes dos sistemas respiratório e circulatório."
+      },
+      "sourceIds": ["source.wava.nav.6"],
+      "status": "draft"
+    },
+    {
+      "id": "region.abdomen",
+      "names": {
+        "pt-BR": "Abdome",
+        "la": "Abdomen"
+      },
+      "description": {
+        "pt-BR": "Parte ventral do tronco que abriga órgãos digestórios e sistemas associados."
+      },
+      "sourceIds": ["source.wava.nav.6"],
+      "status": "draft"
+    },
+    {
+      "id": "region.pelvis",
+      "names": {
+        "pt-BR": "Pelve",
+        "la": "Pelvis"
+      },
+      "description": {
+        "pt-BR": "Região caudal que dá apoio ao tronco e relaciona-se com o aparelho locomotor e reprodutor."
+      },
+      "sourceIds": ["source.wava.nav.6"],
+      "status": "draft"
+    },
+    {
+      "id": "region.thoracic_limb",
+      "names": {
+        "pt-BR": "Membro torácico",
+        "la": "Membrum thoracicum"
+      },
+      "description": {
+        "pt-BR": "Membro anterior utilizado na sustentação e na locomoção."
+      },
+      "sourceIds": ["source.wava.nav.6"],
+      "status": "draft"
+    },
+    {
+      "id": "region.pelvic_limb",
+      "names": {
+        "pt-BR": "Membro pélvico",
+        "la": "Membrum pelvinum"
+      },
+      "description": {
+        "pt-BR": "Membro posterior utilizado na sustentação e na locomoção."
+      },
+      "sourceIds": ["source.wava.nav.6"],
+      "status": "draft"
+    },
+    {
+      "id": "region.mammary_apparatus",
+      "names": {
+        "pt-BR": "Glândula mamária e úbere",
+        "la": null
+      },
+      "description": {
+        "pt-BR": "Conjunto mamário localizado na região ventral caudal, responsável pela produção e armazenamento do leite."
+      },
+      "sourceIds": ["source.wava.nav.6"],
+      "status": "draft"
+    }
+  ]
+}
